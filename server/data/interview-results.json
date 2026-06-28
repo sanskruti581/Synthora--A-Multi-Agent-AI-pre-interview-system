@@ -1,0 +1,627 @@
+[
+  {
+    "id": "28738503-2b1c-480d-a523-7b150fa285a6",
+    "socketId": "GaD2ligbxo1lZ0j5AAAK",
+    "role": "Full-Stack Developer",
+    "status": "completed",
+    "createdAt": "2026-06-22T09:01:21.825Z",
+    "completedAt": "2026-06-22T09:07:48.101Z",
+    "disqualificationReason": null,
+    "summary": {
+      "answered": 6,
+      "averageScore": 78,
+      "visualScore": 91,
+      "finalScore": 81,
+      "visualLabel": "Confident and prepared",
+      "finalEvaluation": {
+        "overallScore": 81,
+        "domain": "Full-Stack Developer",
+        "strengths": [
+          "Demonstrates a good understanding of HTTP request methods (GET and POST) and their primary purposes.",
+          "Recognizes the importance of HTTPS for encrypting data in transit.",
+          "Shows awareness of security measures such as anti-CSRF tokens and server-side validation.",
+          "Understands the concept of tokenization and cryptographic signatures for securing sensitive data."
+        ],
+        "weaknesses": [
+          "Lacks clarity and detail in explaining server-side session management and token validation.",
+          "Insufficiently addresses error handling and token management in authentication and authorization processes.",
+          "Fails to provide a comprehensive explanation of JWT token expiration and refresh times, and how to handle expired tokens."
+        ],
+        "corrections": [
+          {
+            "question": "When making an API request to a server, what's the main difference between a GET request and a POST request?",
+            "userAnswer": "get is used to detrive data from a server by post is used to send data to a server to create a update resource",
+            "correctAnswerExplanation": "GET requests are used to retrieve data from a server, while POST requests are used to send data to a server to create or update a resource. GET requests should not modify server data, whereas POST requests can."
+          },
+          {
+            "question": "How do you ensure that the data sent in a POST request is secure and can't be manipulated by an attacker?",
+            "userAnswer": "use https, implement intergrity checks, server side validation, use anti csrf tokens",
+            "correctAnswerExplanation": "To ensure the security of data sent in a POST request, use HTTPS for encryption, implement integrity checks, perform server-side validation, and utilize anti-CSRF tokens. Additionally, consider using secure protocols for data transmission and storage."
+          },
+          {
+            "question": "How would you ensure that the anti-CSRF token is properly validated on the server-side, even when the user's browser is configured to cache or store cookies persistently?",
+            "userAnswer": "implement the following server side strategy like enforce per session token state cashew control headers youth same site cookies attributes implement Stocker token expiration",
+            "correctAnswerExplanation": "To properly validate anti-CSRF tokens on the server-side, implement per-session token state, cache control headers, same-site cookie attributes, and token expiration. Ensure that the server-side session has a timeout and that tokens are validated on each request."
+          },
+          {
+            "question": "Given that the candidate mentioned server-side session management and cookie attributes to prevent CSRF token caching, how do you ensure that sensitive data remains secure when transmitting it via HTTP GET requests, especially in cases where the data may be visible in the URL?",
+            "userAnswer": "avoid Gate for sensitive data the primary recommendation is never use Gate for sensitive data use http Post with the request body",
+            "correctAnswerExplanation": "Sensitive data should never be transmitted via HTTP GET requests. Instead, use HTTP POST requests with the data in the request body. Additionally, use HTTPS for encryption, tokenization, and cryptographic signatures to secure sensitive data."
+          }
+        ],
+        "suggestions": [
+          "Provide more detailed explanations of server-side session management and token validation.",
+          "Address error handling and token management in authentication and authorization processes.",
+          "Clarify the explanation of JWT token expiration and refresh times, and how to handle expired tokens.",
+          "Consider using additional security measures, such as secure protocols for data transmission and storage."
+        ]
+      },
+      "keywords": [
+        "api request",
+        "get request",
+        "post request",
+        "frontend engineering",
+        "http methods",
+        "csrf",
+        "https",
+        "csrf tokens",
+        "server-side validation",
+        "data integrity",
+        "token validation",
+        "session management"
+      ],
+      "status": "completed"
+    },
+    "finalEvaluation": {
+      "overallScore": 81,
+      "domain": "Full-Stack Developer",
+      "strengths": [
+        "Demonstrates a good understanding of HTTP request methods (GET and POST) and their primary purposes.",
+        "Recognizes the importance of HTTPS for encrypting data in transit.",
+        "Shows awareness of security measures such as anti-CSRF tokens and server-side validation.",
+        "Understands the concept of tokenization and cryptographic signatures for securing sensitive data."
+      ],
+      "weaknesses": [
+        "Lacks clarity and detail in explaining server-side session management and token validation.",
+        "Insufficiently addresses error handling and token management in authentication and authorization processes.",
+        "Fails to provide a comprehensive explanation of JWT token expiration and refresh times, and how to handle expired tokens."
+      ],
+      "corrections": [
+        {
+          "question": "When making an API request to a server, what's the main difference between a GET request and a POST request?",
+          "userAnswer": "get is used to detrive data from a server by post is used to send data to a server to create a update resource",
+          "correctAnswerExplanation": "GET requests are used to retrieve data from a server, while POST requests are used to send data to a server to create or update a resource. GET requests should not modify server data, whereas POST requests can."
+        },
+        {
+          "question": "How do you ensure that the data sent in a POST request is secure and can't be manipulated by an attacker?",
+          "userAnswer": "use https, implement intergrity checks, server side validation, use anti csrf tokens",
+          "correctAnswerExplanation": "To ensure the security of data sent in a POST request, use HTTPS for encryption, implement integrity checks, perform server-side validation, and utilize anti-CSRF tokens. Additionally, consider using secure protocols for data transmission and storage."
+        },
+        {
+          "question": "How would you ensure that the anti-CSRF token is properly validated on the server-side, even when the user's browser is configured to cache or store cookies persistently?",
+          "userAnswer": "implement the following server side strategy like enforce per session token state cashew control headers youth same site cookies attributes implement Stocker token expiration",
+          "correctAnswerExplanation": "To properly validate anti-CSRF tokens on the server-side, implement per-session token state, cache control headers, same-site cookie attributes, and token expiration. Ensure that the server-side session has a timeout and that tokens are validated on each request."
+        },
+        {
+          "question": "Given that the candidate mentioned server-side session management and cookie attributes to prevent CSRF token caching, how do you ensure that sensitive data remains secure when transmitting it via HTTP GET requests, especially in cases where the data may be visible in the URL?",
+          "userAnswer": "avoid Gate for sensitive data the primary recommendation is never use Gate for sensitive data use http Post with the request body",
+          "correctAnswerExplanation": "Sensitive data should never be transmitted via HTTP GET requests. Instead, use HTTP POST requests with the data in the request body. Additionally, use HTTPS for encryption, tokenization, and cryptographic signatures to secure sensitive data."
+        }
+      ],
+      "suggestions": [
+        "Provide more detailed explanations of server-side session management and token validation.",
+        "Address error handling and token management in authentication and authorization processes.",
+        "Clarify the explanation of JWT token expiration and refresh times, and how to handle expired tokens.",
+        "Consider using additional security measures, such as secure protocols for data transmission and storage."
+      ]
+    },
+    "visualMetrics": {
+      "samples": 318,
+      "faceVisibleRatio": 1,
+      "averageBrightness": 142,
+      "stability": 74,
+      "readinessScore": 91,
+      "label": "Confident and prepared"
+    },
+    "answers": [
+      {
+        "index": 1,
+        "pillar": "Frontend Engineering",
+        "transcript": "when making an epay request to a server what's mean difference between a gate request and a post request so the main difference between both of them is get is used to detrive data from a server by post is used to send data to a server to create a update resource so forget request the primary purpose is read or retrive the data and for post it is the primary purpose it right or submit data so data location of gate the courses of Indian to the URL and for post request it is hidden in the request body",
+        "evaluation": {
+          "score": 90,
+          "verdict": "Accurate",
+          "correctness": "High",
+          "depth": "Sufficient",
+          "risks": [],
+          "followUpSignal": "continue_syllabus",
+          "extractedKeywords": [
+            "api request",
+            "get request",
+            "post request",
+            "frontend engineering",
+            "http methods"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T09:02:13.085Z"
+      },
+      {
+        "index": 2,
+        "pillar": "Backend Engines & APIs",
+        "transcript": "use https, implement intergrity checks, server side validation, use anti csrf tokens",
+        "evaluation": {
+          "score": 80,
+          "verdict": "Valid with some omissions",
+          "correctness": "85",
+          "depth": "70",
+          "risks": [
+            "Insufficient mention of encryption methods",
+            "Lack of detail on server-side validation"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "https",
+            "csrf tokens",
+            "server-side validation",
+            "data integrity"
+          ]
+        },
+        "trapKeyword": "csrf",
+        "at": "2026-06-22T09:04:06.946Z"
+      },
+      {
+        "index": 3,
+        "pillar": "Backend Engines & APIs",
+        "transcript": "to ensure aunty CSR csrf tokens are properly validity even with persistent cookies or catching you should implement the following server side strategy like enforce per session token state cashew control headers youth same site cookies attributes implement Stocker token expiration even if a browser stores a data pulsestantly the server side session should have the stick time out when is the session expires the Associates becomes in valley",
+        "evaluation": {
+          "score": 70,
+          "verdict": "Partially Correct",
+          "correctness": "The response mentions some relevant concepts like per-session token, cache control headers, and token expiration, but lacks clarity and detail.",
+          "depth": "Moderate",
+          "risks": [],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "csrf",
+            "token validation",
+            "session management",
+            "cache control",
+            "cookie attributes"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T09:04:58.989Z"
+      },
+      {
+        "index": 4,
+        "pillar": "Web Security",
+        "transcript": "to ensure sensitive data remains secure when it must be transmitted by http get request you should implement following majors like avoid Gate for sensitive data the primary recommendation is never use Gate for sensitive data use http Post with the request body second encryption and raised and in transit insure the interconnection is encrypted using TLS and https 3rd tookanization and apex identify instead of passing actually sensitive data password one time you took on attack reference ID next is hmc signing include cryptographic signature control",
+        "evaluation": {
+          "score": 90,
+          "verdict": "Pass",
+          "correctness": "High",
+          "depth": "Good",
+          "risks": [],
+          "followUpSignal": "continue_syllabus",
+          "extractedKeywords": [
+            "tls",
+            "https",
+            "encryption",
+            "tokenization",
+            "cryptographic signature",
+            "http post",
+            "csrf"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T09:06:09.756Z"
+      },
+      {
+        "index": 5,
+        "pillar": "Frontend Engineering",
+        "transcript": "handling authentication and authorisation in a react and no set abusing jwt involves a few critical steps to ensure security and a smooth use experience like handling authentication making authorised appear request implementing authorisation managing token expiry",
+        "evaluation": {
+          "score": 80,
+          "verdict": "Partially Correct",
+          "correctness": "70",
+          "depth": "60",
+          "risks": [
+            "Insufficient detail on token management",
+            "Lack of mention on error handling"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "jwt",
+            "react",
+            "authentication",
+            "authorization",
+            "node.js"
+          ]
+        },
+        "trapKeyword": "jwt",
+        "at": "2026-06-22T09:06:53.414Z"
+      },
+      {
+        "index": 6,
+        "pillar": "Frontend Engineering",
+        "transcript": "the main difference between gwt expiration time and its refresh time is lies in security and User experience for expiration time the purpose is limits replies Pan of an active access token 2 reduce its stolen for refrige time the purpose is allows the user to obtain a new access token without pre authentication lifetime of expiration time is short lived example days which",
+        "evaluation": {
+          "score": 60,
+          "verdict": "Partially Correct",
+          "correctness": "The user understands the basic concept of JWT expiration and refresh times, but the explanation is incomplete and lacks technical depth.",
+          "depth": "Low",
+          "risks": [],
+          "followUpSignal": "Request more information about the user's approach to handling expired JWT tokens and their understanding of token refresh mechanisms.",
+          "extractedKeywords": [
+            "jwt",
+            "token expiration",
+            "refresh time",
+            "access token",
+            "authentication"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T09:07:45.326Z"
+      }
+    ]
+  },
+  {
+    "id": "6051e7fb-4748-4ec6-99b9-a9b1aac608ac",
+    "socketId": "RHfr0JCPFgM96jCkAAAW",
+    "role": "Full-Stack Developer",
+    "status": "completed",
+    "createdAt": "2026-06-22T08:40:33.496Z",
+    "completedAt": "2026-06-22T08:45:57.571Z",
+    "disqualificationReason": null,
+    "summary": {
+      "answered": 6,
+      "averageScore": 30,
+      "visualScore": 92,
+      "finalScore": 44,
+      "visualLabel": "Confident and prepared",
+      "keywords": [
+        "react",
+        "api security",
+        "authentication tokens",
+        "controlled components",
+        "uncontrolled components",
+        "form data security",
+        "jwt",
+        "jwt token",
+        "security",
+        "authentication",
+        "react application",
+        "session termination"
+      ],
+      "status": "completed"
+    },
+    "visualMetrics": {
+      "samples": 266,
+      "faceVisibleRatio": 1,
+      "averageBrightness": 138,
+      "stability": 78,
+      "readinessScore": 92,
+      "label": "Confident and prepared"
+    },
+    "answers": [
+      {
+        "index": 1,
+        "pillar": "Frontend Engineering",
+        "transcript": "so high working with react application to consist properly secured and handled specially when making API request to back in server so instead of sending the data and Curie I'll send the data in the body so it will be more secure in that curi like that curi sense that ID and password in that not",
+        "evaluation": {
+          "score": 20,
+          "verdict": "Incomplete",
+          "correctness": "Partially Correct",
+          "depth": "Low",
+          "risks": [],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "react",
+            "api security",
+            "authentication tokens"
+          ]
+        },
+        "trapKeyword": "react",
+        "at": "2026-06-22T08:41:28.823Z"
+      },
+      {
+        "index": 2,
+        "pillar": "Frontend Engineering",
+        "transcript": "react handles the concept of control versus uncontrol components when it comes to you join put so it handles we implications of form data security like for the input a data for the name it is the controlled component and for the password is uncontrolled component",
+        "evaluation": {
+          "score": 40,
+          "verdict": "Incomplete Explanation",
+          "correctness": "60",
+          "depth": "20",
+          "risks": [
+            "Security Risks Due to Misunderstanding of Controlled and Uncontrolled Components"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "react",
+            "controlled components",
+            "uncontrolled components",
+            "form data security"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T08:42:24.039Z"
+      },
+      {
+        "index": 3,
+        "pillar": "Database Systems",
+        "transcript": "in react the firm data security is a concernment dealing with control versus on control component soil ensure that automatically conset is jwt are properly handler and Secure in the at application specially we need comes to storing and transmitting this to presiding client and server as ensure the WT tokens are secure and that key is not rotate or not say to anywhere for each user that he is different",
+        "evaluation": {
+          "score": 40,
+          "verdict": "Needs Improvement",
+          "correctness": "60",
+          "depth": "30",
+          "risks": [
+            "Token Exposure",
+            "Insufficient Security Measures"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "jwt",
+            "react",
+            "authentication tokens"
+          ]
+        },
+        "trapKeyword": "jwt",
+        "at": "2026-06-22T08:43:24.131Z"
+      },
+      {
+        "index": 4,
+        "pillar": "Database Systems",
+        "transcript": "I'll handle is situation where JW token is compromise and the adequate tries to reuse to it to gain an authorise access to access if I that time I will rotate that gwt token immediately when I know that so that the kind we see that or access to my sister",
+        "evaluation": {
+          "score": 20,
+          "verdict": "Unsatisfactory",
+          "correctness": "10",
+          "depth": "2",
+          "risks": [
+            "Security Breach",
+            "Unauthorized Access"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "jwt token",
+            "security",
+            "authentication"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T08:44:03.433Z"
+      },
+      {
+        "index": 5,
+        "pillar": "Frontend Engineering",
+        "transcript": "developing while developing a code I will give a specific condition that only one user on one account can be access to that account so it will be more secure that only the authorised user can be accessive access",
+        "evaluation": {
+          "score": 20,
+          "verdict": "Incomplete",
+          "correctness": "40",
+          "depth": "10",
+          "risks": [
+            "Security breach handling",
+            "Session management"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "jwt token",
+            "react application",
+            "session termination"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T08:44:52.538Z"
+      },
+      {
+        "index": 6,
+        "pillar": "Backend Engines & APIs",
+        "transcript": "so immediately if that account is open in Mini browser immediately the another will be closed or that message will be displayed your account is open somewhere you can't you account can't be displayed here and in only one place that will be opened so for that time is more than one is access then it will be not open and it will be closed and after sometime only if it",
+        "evaluation": {
+          "score": 40,
+          "verdict": "Needs Improvement",
+          "correctness": "60",
+          "depth": "30",
+          "risks": [
+            "Security Breach",
+            "Unintended Consequences"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "jwt token",
+            "security breach",
+            "multi-device support"
+          ]
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T08:45:57.570Z"
+      }
+    ]
+  },
+  {
+    "id": "c9b334c6-7319-4787-a7f8-50d747b7ec98",
+    "socketId": "J7W5olqzgBHAmh0RAAAL",
+    "role": "Full-Stack Developer",
+    "status": "disqualified",
+    "createdAt": "2026-06-22T08:30:02.419Z",
+    "completedAt": "2026-06-22T08:30:06.302Z",
+    "disqualificationReason": "Window focus changed",
+    "summary": {
+      "answered": 0,
+      "averageScore": 0,
+      "visualScore": 0,
+      "finalScore": 0,
+      "visualLabel": "Not measured",
+      "keywords": [],
+      "status": "disqualified"
+    },
+    "visualMetrics": {
+      "samples": 0,
+      "faceVisibleRatio": 0,
+      "averageBrightness": 0,
+      "stability": 0,
+      "readinessScore": 0,
+      "label": "Not measured"
+    },
+    "answers": []
+  },
+  {
+    "id": "866db954-45a3-445b-88cc-8d4f4c4a4d48",
+    "socketId": "mDBEcvKnbYD_EqmkAAAF",
+    "role": "Full-Stack Developer",
+    "status": "disqualified",
+    "createdAt": "2026-06-22T08:27:47.768Z",
+    "completedAt": "2026-06-22T08:29:36.868Z",
+    "disqualificationReason": "Window focus changed",
+    "summary": {
+      "answered": 2,
+      "averageScore": 0,
+      "visualScore": 94,
+      "finalScore": 21,
+      "visualLabel": "Confident and prepared",
+      "keywords": [
+        "react",
+        "express",
+        "jwt",
+        "node.js",
+        "authentication",
+        "authorization"
+      ],
+      "status": "disqualified"
+    },
+    "visualMetrics": {
+      "samples": 73,
+      "faceVisibleRatio": 1,
+      "averageBrightness": 133,
+      "stability": 84,
+      "readinessScore": 94,
+      "label": "Confident and prepared"
+    },
+    "answers": [
+      {
+        "index": 1,
+        "pillar": "Frontend Engineering",
+        "transcript": "h",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Insufficient Information",
+          "correctness": "Unknown",
+          "depth": "No depth note provided",
+          "risks": [
+            "Inadequate Security Measures"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": []
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T08:28:30.908Z"
+      },
+      {
+        "index": 2,
+        "pillar": "Backend Engines & APIs",
+        "transcript": "hh",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Insufficient Information",
+          "correctness": "Unknown",
+          "depth": "No depth note provided",
+          "risks": [
+            "Inadequate Security Measures"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "react",
+            "express",
+            "jwt",
+            "node.js",
+            "authentication",
+            "authorization"
+          ]
+        },
+        "trapKeyword": "react",
+        "at": "2026-06-22T08:29:16.365Z"
+      }
+    ]
+  },
+  {
+    "id": "866db954-45a3-445b-88cc-8d4f4c4a4d48",
+    "socketId": "mDBEcvKnbYD_EqmkAAAF",
+    "role": "Full-Stack Developer",
+    "status": "disqualified",
+    "createdAt": "2026-06-22T08:27:47.768Z",
+    "completedAt": "2026-06-22T08:29:36.857Z",
+    "disqualificationReason": "Window focus changed",
+    "summary": {
+      "answered": 2,
+      "averageScore": 0,
+      "visualScore": 94,
+      "finalScore": 21,
+      "visualLabel": "Confident and prepared",
+      "keywords": [
+        "react",
+        "express",
+        "jwt",
+        "node.js",
+        "authentication",
+        "authorization"
+      ],
+      "status": "disqualified"
+    },
+    "visualMetrics": {
+      "samples": 73,
+      "faceVisibleRatio": 1,
+      "averageBrightness": 133,
+      "stability": 84,
+      "readinessScore": 94,
+      "label": "Confident and prepared"
+    },
+    "answers": [
+      {
+        "index": 1,
+        "pillar": "Frontend Engineering",
+        "transcript": "h",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Insufficient Information",
+          "correctness": "Unknown",
+          "depth": "No depth note provided",
+          "risks": [
+            "Inadequate Security Measures"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": []
+        },
+        "trapKeyword": null,
+        "at": "2026-06-22T08:28:30.908Z"
+      },
+      {
+        "index": 2,
+        "pillar": "Backend Engines & APIs",
+        "transcript": "hh",
+        "evaluation": {
+          "score": 0,
+          "verdict": "Insufficient Information",
+          "correctness": "Unknown",
+          "depth": "No depth note provided",
+          "risks": [
+            "Inadequate Security Measures"
+          ],
+          "followUpSignal": "true",
+          "extractedKeywords": [
+            "react",
+            "express",
+            "jwt",
+            "node.js",
+            "authentication",
+            "authorization"
+          ]
+        },
+        "trapKeyword": "react",
+        "at": "2026-06-22T08:29:16.365Z"
+      }
+    ]
+  }
+]
