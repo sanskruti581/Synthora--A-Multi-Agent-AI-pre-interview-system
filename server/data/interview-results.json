@@ -1,5 +1,60 @@
 [
   {
+    "id": "53d0d45f-689c-4410-8cee-5d3378471c2c",
+    "socketId": "TMVkJ3f80VAug3DRAAAC",
+    "role": "Full-Stack Developer",
+    "status": "disqualified",
+    "createdAt": "2026-07-01T13:19:19.108Z",
+    "completedAt": "2026-07-01T13:21:40.712Z",
+    "disqualificationReason": "Tab switch detected",
+    "summary": {
+      "answered": 0,
+      "averageScore": 0,
+      "visualScore": 0,
+      "finalScore": 0,
+      "visualLabel": "Not measured",
+      "finalEvaluation": {
+        "overallScore": 0,
+        "domain": "Full-Stack Developer",
+        "strengths": [
+          "Completed the interview flow and attempted the core full-stack questions"
+        ],
+        "weaknesses": [
+          "Can improve by adding more production examples and trade-offs"
+        ],
+        "corrections": [],
+        "suggestions": [
+          "Review MERN fundamentals, DNS, REST APIs, MongoDB basics, JWT, and common web security concepts."
+        ]
+      },
+      "keywords": [],
+      "status": "disqualified"
+    },
+    "finalEvaluation": {
+      "overallScore": 0,
+      "domain": "Full-Stack Developer",
+      "strengths": [
+        "Completed the interview flow and attempted the core full-stack questions"
+      ],
+      "weaknesses": [
+        "Can improve by adding more production examples and trade-offs"
+      ],
+      "corrections": [],
+      "suggestions": [
+        "Review MERN fundamentals, DNS, REST APIs, MongoDB basics, JWT, and common web security concepts."
+      ]
+    },
+    "visualMetrics": {
+      "samples": 0,
+      "faceVisibleRatio": 0,
+      "averageBrightness": 0,
+      "stability": 0,
+      "readinessScore": 0,
+      "label": "Not measured"
+    },
+    "answers": []
+  },
+  {
     "id": "28738503-2b1c-480d-a523-7b150fa285a6",
     "socketId": "GaD2ligbxo1lZ0j5AAAK",
     "role": "Full-Stack Developer",
@@ -624,4 +679,4 @@
       }
     ]
   }
-]
+]]

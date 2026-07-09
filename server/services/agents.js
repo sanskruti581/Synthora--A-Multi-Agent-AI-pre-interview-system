@@ -179,7 +179,8 @@ export async function generateFinalEvaluation(session, visualScore = 0) {
       temperature: 0.18,
       json: true
     });
-    return normalizeFinalEvaluation(JSON.parse(content), session.role, overallScore);
+    const parsed = tryParseJson(content);
+    return normalizeFinalEvaluation(parsed, session.role, overallScore);
   } catch (error) {
     console.error('Groq final evaluation failed, using local final evaluator:', error.message);
     return buildLocalFinalEvaluation(session, answers, overallScore);
@@ -189,13 +190,15 @@ export async function generateFinalEvaluation(session, visualScore = 0) {
 async function generateQuestionWithFallback(session, mode, evaluation = null) {
   if (!isGroqConfigured()) {
     const lastAnswer = getLastAnswer(session);
-    if (mode === 'normal' && lastAnswer) {
+    if (mode === 'normal' && lastAnswer && !isNonAnswerTranscript(lastAnswer.transcript)) {
       return buildLinkedFallbackQuestion(session, lastAnswer, evaluation);
     }
     const questions = QUESTION_BANK[session.currentPillar] || QUESTION_BANK[DOMAIN_PILLARS[0]];
     return questions[(session.currentQuestionIndex - 1) % questions.length];
   }
 
+  const lastAnswer = getLastAnswer(session);
+  const previousAnswer = lastAnswer && !isNonAnswerTranscript(lastAnswer.transcript) ? lastAnswer.transcript : null;
   const prompt = [
     {
       role: 'system',
@@ -248,7 +251,7 @@ async function evaluateWithGroq(session, transcript, detectedKeywords) {
       temperature: 0.15,
       json: true
     });
-    const parsed = JSON.parse(content);
+    const parsed = tryParseJson(content);
     const extracted = Array.isArray(parsed.extractedKeywords) ? parsed.extractedKeywords : [];
     for (const keyword of extracted.map((item) => String(item).toLowerCase())) {
       if (keyword && !session.metadataKeywords.includes(keyword)) {
@@ -314,6 +317,12 @@ function getLastAnswer(session) {
 
 function getPreviousQuestion(session) {
   return [...session.history].reverse().find((entry) => entry.type === 'question')?.question || null;
+}
+
+function isNonAnswerTranscript(transcript) {
+  if (!transcript) return true;
+  const normalized = transcript.trim().toLowerCase();
+  return ['i don\'t know', 'dont know', 'i am not sure', 'i have no idea', 'no idea', 'i am not aware', 'not aware', 'i don\'t have any idea'].includes(normalized);
 }
 
 function buildLinkedFallbackQuestion(session, lastAnswer, evaluation) {
@@ -392,6 +401,31 @@ function normalizeStringArray(value, fallback) {
   if (!Array.isArray(value)) return fallback;
   const clean = value.map((item) => String(item).trim()).filter(Boolean);
   return clean.length ? clean : fallback;
+}
+
+function tryParseJson(value) {
+  if (typeof value !== 'string') {
+    throw new Error('Invalid response type for JSON parsing');
+  }
+
+  const trimmed = value.trim();
+  if (!trimmed) {
+    throw new Error('Empty JSON response');
+  }
+
+  try {
+    return JSON.parse(trimmed);
+  } catch (error) {
+    const match = trimmed.match(/^(\s*\{[\s\S]*\})(?:\s|\n)*$/);
+    if (match) {
+      try {
+        return JSON.parse(match[1]);
+      } catch {
+        // fall through to fallback below
+      }
+    }
+    throw new Error(`Unable to parse JSON response: ${error.message}`);
+  }
 }
 
 function findQuestionForAnswer(session, index) {

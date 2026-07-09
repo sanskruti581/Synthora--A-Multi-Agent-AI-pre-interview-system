@@ -322,27 +322,33 @@ export default function App() {
 
     const recognition = new SpeechRecognition();
     recognitionRef.current = recognition;
-    recognition.lang = 'en-US';
+    recognition.lang = navigator.language || 'en-US';
     recognition.interimResults = true;
     recognition.continuous = true;
-    recognition.maxAlternatives = 1;
+    recognition.maxAlternatives = 3;
 
-    let finalText = '';
+    const finalChunks = [];
     recognition.onstart = () => {
       micPermissionPendingRef.current = false;
       setVoiceState('listening');
     };
     recognition.onresult = (event) => {
-      let interimText = '';
+      if (isUserTypingRef.current) {
+        return;
+      }
+
+      const interimChunks = [];
       for (let index = event.resultIndex; index < event.results.length; index += 1) {
-        const fragment = event.results[index][0].transcript;
+        const fragment = getBestRecognitionTranscript(event.results[index]);
+        const trimmed = fragment.trim();
+        if (!trimmed) continue;
         if (event.results[index].isFinal) {
-          finalText += fragment;
+          finalChunks.push(trimmed);
         } else {
-          interimText += fragment;
+          interimChunks.push(trimmed);
         }
       }
-      const combined = `${finalText} ${interimText}`.trim();
+      const combined = normalizeTranscript([...finalChunks, ...interimChunks].join(' '));
       setTranscript(combined);
       transcriptRef.current = combined;
       scheduleAnswerSubmission();
@@ -395,13 +401,25 @@ export default function App() {
     window.clearTimeout(answerTimerRef.current);
     answerTimerRef.current = window.setTimeout(() => {
       const answer = transcriptRef.current.trim();
-      if (!answerSubmittedRef.current && answer.split(/\s+/).length >= 6) {
+      if (!answerSubmittedRef.current && answer.split(/\s+/).length >= 8) {
+        setNotice('Auto-submitting your answer after pause. Review it before pressing submit if needed.');
         submitAnswer(answer);
       } else if (!answerSubmittedRef.current) {
         setVoiceState('manual');
         setNotice('Please complete your answer, then press Submit Answer.');
       }
-    }, ANSWER_SILENCE_MS);
+    }, ANSWER_SILENCE_MS * 1.5);
+  }
+
+  function getBestRecognitionTranscript(result) {
+    if (!result || !result.length) return '';
+    const alternatives = Array.from(result).filter((item) => item.transcript?.trim());
+    const highest = alternatives.sort((a, b) => (b.confidence || 0) - (a.confidence || 0))[0];
+    return highest?.transcript?.trim() || '';
+  }
+
+  function normalizeTranscript(value) {
+    return value.replace(/\s+/g, ' ').trim();
   }
 
   function stopVoiceSystems() {
@@ -841,7 +859,39 @@ function Interview({
               <textarea
                 id="transcript"
                 value={transcript}
-                onChange={(event) => setTranscript(event.target.value)}
+                onFocus={() => {
+                  isUserTypingRef.current = true;
+                  setVoiceState('manual');
+                  stopVoiceSystems();
+                }}
+                onClick={() => {
+                  isUserTypingRef.current = true;
+                }}
+                onPointerDown={() => {
+                  isUserTypingRef.current = true;
+                }}
+                onMouseDown={() => {
+                  isUserTypingRef.current = true;
+                }}
+                onKeyDown={() => {
+                  isUserTypingRef.current = true;
+                  setVoiceState('manual');
+                }}
+                onInput={(event) => {
+                  const value = event.target.value;
+                  isUserTypingRef.current = true;
+                  setTranscript(value);
+                  transcriptRef.current = value;
+                }}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  isUserTypingRef.current = true;
+                  setTranscript(value);
+                  transcriptRef.current = value;
+                }}
+                onBlur={() => {
+                  isUserTypingRef.current = false;
+                }}
                 className="mt-3 h-36 w-full resize-none rounded-2xl border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-800 shadow-inner outline-none transition focus:border-indigo-300 focus:ring-4 focus:ring-indigo-100"
                 placeholder="Your speech transcript will appear here. Manual fallback is available when browser speech recognition is unavailable."
               />
