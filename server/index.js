@@ -12,13 +12,21 @@ import {
   generateTrapQuestion
 } from './services/agents.js';
 import { readResults, saveInterviewResult } from './services/localResultsStore.js';
+import { connectDB } from './config/db.js';
+import authRouter from './routes/auth.js';
+import profileRouter from './routes/profile.js';
 
 const PORT = Number(process.env.PORT || 4000);
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 
+connectDB();
+
 const app = express();
 app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
+
+app.use('/api/auth', authRouter);
+app.use('/api/profile', profileRouter);
 
 const server = http.createServer(app);
 const io = new Server(server, {
