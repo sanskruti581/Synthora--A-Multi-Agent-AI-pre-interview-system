@@ -85,7 +85,8 @@ io.on('connection', (socket) => {
   socket.on('start_interview', async (payload = {}, ack) => {
     try {
       const session = createInterviewSession(socket.id, {
-        role: payload.role || 'Full-Stack Developer'
+        role: payload.role || 'Full-Stack Developer',
+        userId: payload.userId || null
       });
 
       socket.join(session.id);

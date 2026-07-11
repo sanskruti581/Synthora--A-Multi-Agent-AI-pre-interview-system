@@ -1,5 +1,7 @@
 import { DOMAIN_PILLARS, markCompleted, updateSession } from '../store/sessionStore.js';
+import CandidateProfile from '../models/CandidateProfile.js';
 import { askGroq, isGroqConfigured, MODELS } from './groqClient.js';
+import { retrieveCandidateContext } from './vectorSearchService.js';
 
 const TRAP_KEYWORDS = [
   'jwt',
@@ -54,6 +56,34 @@ export async function generateInitialQuestion(session) {
   session.currentPillar = DOMAIN_PILLARS[0];
   updateSession(session);
   return generateQuestionWithFallback(session, 'initial');
+}
+
+async function buildInterviewContext(session) {
+  const context = {
+    candidateProfile: null,
+    retrievedResumeContext: [],
+    targetRole: session.role || 'Full-Stack Developer'
+  };
+
+  try {
+    const profile = await CandidateProfile.findOne({ userId: session.userId }).lean();
+    context.candidateProfile = profile;
+  } catch (error) {
+    console.warn('[agents] MongoDB profile lookup failed for interview context:', error.message);
+  }
+
+  if (context.candidateProfile) {
+    try {
+      context.retrievedResumeContext = await retrieveCandidateContext(
+        context.candidateProfile._id,
+        context.targetRole
+      );
+    } catch (error) {
+      console.warn('[agents] Vector context retrieval failed:', error.message);
+    }
+  }
+
+  return context;
 }
 
 export async function generateNextQuestion(session, evaluation) {
@@ -197,13 +227,14 @@ async function generateQuestionWithFallback(session, mode, evaluation = null) {
     return questions[(session.currentQuestionIndex - 1) % questions.length];
   }
 
+  const context = await buildInterviewContext(session);
   const lastAnswer = getLastAnswer(session);
   const previousAnswer = lastAnswer && !isNonAnswerTranscript(lastAnswer.transcript) ? lastAnswer.transcript : null;
   const prompt = [
     {
       role: 'system',
       content:
-        'You are Agent 2, a technical interviewer for Synthora. Produce exactly one clean, beginner-to-intermediate spoken interview question for a Full-Stack Developer candidate. The question must test fundamentals first, such as MERN stack, DNS, HTTP, APIs, React basics, Node.js, Express, MongoDB, authentication, JWT, or web security. When prior answer context exists, make the next question feel connected to what the candidate just said, while still moving the interview forward. Do not ask the candidate to write code. Do not include code blocks, markdown, lists, scenario paragraphs, or preamble. Keep it short and natural.'
+        'You are Agent 2, a technical interviewer for Synthora. Produce exactly one clean, beginner-to-intermediate spoken interview question for a Full-Stack Developer candidate. Use the candidate profile and retrieved resume context whenever available to personalize the question around their skills, projects, experience, missing skills, and target role. The question must test fundamentals first, such as MERN stack, DNS, HTTP, APIs, React basics, Node.js, Express, MongoDB, authentication, JWT, or web security. When prior answer context exists, make the next question feel connected to what the candidate just said, while still moving the interview forward. Do not ask the candidate to write code. Do not include code blocks, markdown, lists, scenario paragraphs, or preamble. Keep it short and natural.'
     },
     {
       role: 'user',
@@ -217,7 +248,21 @@ async function generateQuestionWithFallback(session, mode, evaluation = null) {
         previousQuestion: getPreviousQuestion(session),
         previousAnswer: getLastAnswer(session)?.transcript || null,
         knownKeywords: session.metadataKeywords,
-        syllabusPillars: DOMAIN_PILLARS
+        syllabusPillars: DOMAIN_PILLARS,
+        interviewContext: {
+          candidateProfile: context.candidateProfile ? {
+            targetRole: context.candidateProfile.targetRole,
+            professionalSummary: context.candidateProfile.professionalSummary,
+            skills: context.candidateProfile.skills || [],
+            projects: (context.candidateProfile.projects || []).slice(0, 3),
+            experience: (context.candidateProfile.experience || []).slice(0, 3),
+            strengths: context.candidateProfile.strengths || [],
+            weaknesses: context.candidateProfile.weaknesses || [],
+            missingSkills: context.candidateProfile.missingSkills || []
+          } : null,
+          retrievedResumeContext: context.retrievedResumeContext.slice(0, 5),
+          targetRole: context.targetRole
+        }
       })
     }
   ];

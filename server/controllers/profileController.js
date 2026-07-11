@@ -2,6 +2,7 @@ import fs from 'fs';
 import CandidateProfile from '../models/CandidateProfile.js';
 import { uploadResume, extractTextFromPdf } from '../services/resumeParser.js';
 import { generateCandidateProfile } from '../services/profileAgent.js';
+import { storeCandidateEmbeddings } from '../services/embeddingService.js';
 
 export async function createProfile(req, res) {
   uploadResume(req, res, async (uploadErr) => {
@@ -63,6 +64,11 @@ export async function createProfile(req, res) {
           }
         },
         { new: true, upsert: true, runValidators: true }
+      );
+
+      // Fire-and-forget — Astra DB failure must never block registration
+      storeCandidateEmbeddings(profile).catch((err) =>
+        console.error('[profileController] Astra DB embedding failed:', err?.message || err)
       );
 
       return res.status(201).json({ profile });

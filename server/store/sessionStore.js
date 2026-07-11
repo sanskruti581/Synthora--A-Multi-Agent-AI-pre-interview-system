@@ -17,6 +17,7 @@ export function createInterviewSession(socketId, options = {}) {
     externalId: crypto.randomUUID(),
     socketId,
     role: options.role || 'Full-Stack Developer',
+    userId: options.userId || null,
     status: 'active',
     currentQuestionIndex: 0,
     maxQuestions: 6,
