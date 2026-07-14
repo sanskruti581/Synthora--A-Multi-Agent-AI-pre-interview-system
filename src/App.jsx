@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import {
   Activity,
@@ -28,6 +29,20 @@ import {
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:4000';
 const MAX_VIOLATIONS = 2;
 const ANSWER_SILENCE_MS = 7000;
+
+function getStoredUserId() {
+  try {
+    const token = localStorage.getItem('synthora_token');
+    if (!token) return null;
+    const payload = token.split('.')[1];
+    if (!payload) return null;
+    const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const decoded = JSON.parse(atob(normalized));
+    return decoded.id || decoded.userId || null;
+  } catch {
+    return null;
+  }
+}
 
 const tracks = [
   {
@@ -61,8 +76,22 @@ const tracks = [
 ];
 
 export default function App() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const view = location.pathname === '/interview' ? 'interview'
+    : location.pathname === '/disqualified' ? 'disqualified'
+    : location.pathname === '/complete' ? 'complete'
+    : 'landing';
+
+  const setView = useCallback((next) => {
+    const map = { landing: '/', interview: '/interview', disqualified: '/disqualified', complete: '/complete' };
+    navigate(map[next] ?? '/');
+  }, [navigate]);
+
   const socketRef = useRef(null);
   const recognitionRef = useRef(null);
+  const isUserTypingRef = useRef(false);
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const videoStreamRef = useRef(null);
@@ -84,7 +113,6 @@ export default function App() {
   const videoPermissionPendingRef = useRef(false);
   const proctorGraceUntilRef = useRef(0);
 
-  const [view, setView] = useState('landing');
   const [connection, setConnection] = useState('connecting');
   const [session, setSession] = useState(null);
   const [question, setQuestion] = useState('');
@@ -253,7 +281,10 @@ export default function App() {
     await requestFullscreen();
     await requestMicrophoneAccess();
     await startCamera();
-    socketRef.current?.emit('start_interview', { role: 'Full-Stack Developer' });
+    socketRef.current?.emit('start_interview', {
+      role: 'Full-Stack Developer',
+      userId: getStoredUserId()
+    });
   }, []);
 
   const registerViolation = useCallback((reason) => {
@@ -640,14 +671,6 @@ export default function App() {
 
   return (
     <div className={view === 'interview' ? 'select-none' : ''}>
-      <Shell
-        connection={connection}
-        statusLabel={statusLabel}
-        violations={violations}
-        ping={ping}
-        voiceState={voiceState}
-      />
-
       {view === 'landing' && <Landing onStart={startInterview} />}
       {view === 'interview' && (
         <Interview
@@ -658,52 +681,19 @@ export default function App() {
           submitAnswer={submitAnswer}
           evaluation={evaluation}
           voiceState={voiceState}
+          setVoiceState={setVoiceState}
           videoRef={videoRef}
           canvasRef={canvasRef}
           visualMetrics={visualMetrics}
           notice={notice}
+          isUserTypingRef={isUserTypingRef}
+          transcriptRef={transcriptRef}
+          stopVoiceSystems={stopVoiceSystems}
         />
       )}
       {view === 'disqualified' && <Disqualified reason={notice} />}
       {view === 'complete' && <Complete summary={summary} onDone={() => setView('landing')} />}
     </div>
-  );
-}
-
-function Shell({ connection, statusLabel, violations, ping, voiceState }) {
-  return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <div className="grid h-9 w-9 place-items-center rounded-md bg-indigo-600 shadow-lg shadow-indigo-200">
-            <Sparkles className="h-5 w-5 text-white" />
-          </div>
-          <div>
-            <p className="text-sm font-bold tracking-wide text-slate-950">Synthora</p>
-            <p className="text-xs text-slate-500">AI pre-interview studio</p>
-          </div>
-        </div>
-
-        <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 lg:flex">
-          {['Use Cases', 'Resources', 'Pricing', 'Contact Us'].map((item) => (
-            <button key={item} type="button" className="group inline-flex items-center gap-1 transition hover:text-indigo-600">
-              {item}
-              <ChevronDown className="h-3.5 w-3.5 transition group-hover:translate-y-0.5" />
-            </button>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <StatusPill icon={Activity} label={statusLabel} tone="indigo" />
-          <StatusPill icon={AlertTriangle} label={`${violations}/2 warnings`} tone={violations ? 'amber' : 'slate'} />
-          <Waveform active={voiceState === 'speaking' || voiceState === 'listening'} />
-          <StatusPill icon={Wifi} label={ping} tone={connection === 'online' ? 'emerald' : 'amber'} />
-          <button type="button" className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-500">
-            Sign Up
-          </button>
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -789,10 +779,14 @@ function Interview({
   submitAnswer,
   evaluation,
   voiceState,
+  setVoiceState,
   videoRef,
   canvasRef,
   visualMetrics,
-  notice
+  notice,
+  isUserTypingRef,
+  transcriptRef,
+  stopVoiceSystems
 }) {
   const activeMetric = voiceState === 'speaking' ? 'Domain Knowledge' : voiceState === 'listening' ? 'Communication' : evaluation ? 'Articulation' : 'Domain Knowledge';
 
